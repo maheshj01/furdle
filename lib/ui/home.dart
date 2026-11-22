@@ -165,16 +165,15 @@ class _HomeState extends ConsumerState<Home> with TickerProviderStateMixin {
       duration: const Duration(milliseconds: 500),
       vsync: this,
     );
-    _shakeAnimation =
-        Tween(
-            begin: 0.0,
-            end: 24.0,
-          ).chain(CurveTween(curve: Curves.elasticIn)).animate(_shakeController)
-          ..addStatusListener((status) {
-            if (status == AnimationStatus.completed) {
-              _shakeController.reverse();
-            }
-          });
+    _shakeAnimation = Tween(
+      begin: 0.0,
+      end: 24.0,
+    ).chain(CurveTween(curve: Curves.elasticIn)).animate(_shakeController)
+      ..addStatusListener((status) {
+        if (status == AnimationStatus.completed) {
+          _shakeController.reverse();
+        }
+      });
   }
 
   void shakeFurdle() {
