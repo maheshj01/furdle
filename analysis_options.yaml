@@ -3,6 +3,11 @@ include: package:lints/core.yaml
 analyzer:
   exclude:
     - functions/
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - macos/**
   errors:
     todo: info
     include_file_not_found: ignore
