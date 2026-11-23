@@ -75,5 +75,8 @@ clean: clean_ios clean_android format
 clean_ios:
 	$(FLUTTER) clean && rm -rf ios/Podfile.lock && rm -rf Pods && $(FLUTTER) pub get && cd ios && pod install && cd ..
 
+# Gradle 8.14 (required by Flutter) runs on JDK 17-24, but Android Studio's
+# bundled JBR is Java 25. Pin JDK 17 for the raw gradlew call below so it
+# doesn't fail on the newer JVM; flutter commands use `flutter config --jdk-dir`.
 clean_android:
-	$(FLUTTER) clean && rm -rf android/app/build && $(FLUTTER) pub get && cd android && ./gradlew clean && cd ..
+	$(FLUTTER) clean && rm -rf android/app/build && $(FLUTTER) pub get && cd android && JAVA_HOME="$$(/usr/libexec/java_home -v 17)" ./gradlew clean && cd ..
